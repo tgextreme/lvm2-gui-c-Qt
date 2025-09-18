@@ -18,6 +18,24 @@ A graphical user interface for managing LVM2 (Logical Volume Manager) on Linux s
 ## Building from Source
 
 ```bash
+
+# Basic build tools
+sudo apt-get install build-essential cmake
+
+# Qt5 libraries
+sudo apt-get install qt5-default qtbase5-dev qttools5-dev
+
+# LVM2 tools
+sudo apt-get install lvm2
+
+# Filesystem formatting tools
+sudo apt-get install e2fsprogs btrfs-progs xfsprogs
+
+# Qt widget development library
+sudo apt-get install libqt5widgets5
+
+# Partition and filesystem detection utilities
+sudo apt-get install util-linux blkid parted
 mkdir build
 cd build
 cmake ..
