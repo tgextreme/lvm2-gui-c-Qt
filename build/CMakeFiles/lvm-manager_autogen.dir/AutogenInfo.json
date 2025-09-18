@@ -123,6 +123,12 @@
 			null
 		],
 		[
+			"/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/fs_utils.h",
+			"Mu",
+			"VSCBVMNR7M/moc_fs_utils.cpp",
+			null
+		],
+		[
 			"/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/log_utils.h",
 			"Mu",
 			"VSCBVMNR7M/moc_log_utils.cpp",
@@ -212,6 +218,11 @@
 		],
 		[
 			"/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/disk_utils.cpp",
+			"Mu",
+			null
+		],
+		[
+			"/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/fs_utils.cpp",
 			"Mu",
 			null
 		]

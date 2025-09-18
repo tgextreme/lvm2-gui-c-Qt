@@ -18,6 +18,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/main.cpp" "CMakeFiles/lvm-manager.dir/src/main.cpp.o" "gcc" "CMakeFiles/lvm-manager.dir/src/main.cpp.o.d"
   "/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/mainwindow.cpp" "CMakeFiles/lvm-manager.dir/src/mainwindow.cpp.o" "gcc" "CMakeFiles/lvm-manager.dir/src/mainwindow.cpp.o.d"
   "/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/disk_utils.cpp" "CMakeFiles/lvm-manager.dir/src/utils/disk_utils.cpp.o" "gcc" "CMakeFiles/lvm-manager.dir/src/utils/disk_utils.cpp.o.d"
+  "/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/fs_utils.cpp" "CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o" "gcc" "CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o.d"
   "" "lvm-manager" "gcc" "CMakeFiles/lvm-manager.dir/link.d"
   )
 

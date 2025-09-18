@@ -18,6 +18,7 @@ set(SOURCES
     src/lvm/vg_manager.cpp
     src/lvm/lv_manager.cpp
     src/utils/disk_utils.cpp
+    src/utils/fs_utils.cpp
 )
 
 # Header files
@@ -30,6 +31,7 @@ set(HEADERS
     src/lvm/lvm_utils.h
     src/utils/disk_utils.h
     src/utils/log_utils.h
+    src/utils/fs_utils.h
 )
 
 # Resources

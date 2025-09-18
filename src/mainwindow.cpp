@@ -6,6 +6,10 @@
 #include "lvm/vg_manager.h"
 #include "lvm/lv_manager.h"
 #include "utils/log_utils.h"
+#include <QLabel>
+#include <QPushButton>
+#include <QHeaderView>
+#include "utils/fs_utils.h"
 
 #include <QMainWindow>
 #include <QMenuBar>
@@ -19,21 +23,13 @@
 #include <QTabWidget>
 #include <QInputDialog>
 
-struct MainWindow {
-    QMainWindow *window;
-    QTableWidget *disksTable;
-    QTableWidget *pvTable;
-    QTableWidget *vgTable;
-    QTableWidget *lvTable;
-    QTabWidget *tabWidget;
-};
-
 static void setupMenuBar(MainWindow *mainWindow);
 static void setupTabWidget(MainWindow *mainWindow);
 static void setupActions(MainWindow *mainWindow);
 static void showAboutDialog(MainWindow *mainWindow);
 static void refreshTables(MainWindow *mainWindow);
 static void setupContextMenus(MainWindow *mainWindow);
+static void formatSelectedVolume(MainWindow *mainWindow); // Add this line
 
 MainWindow* mainWindow_create(void) {
     try {
@@ -53,6 +49,8 @@ MainWindow* mainWindow_create(void) {
         mainWindow->vgTable = nullptr;
         mainWindow->lvTable = nullptr;
         mainWindow->tabWidget = nullptr;
+        mainWindow->fsTable = nullptr;
+        mainWindow->fsTypeCombo = nullptr;
         
         // Set central widget with tabs
         setupTabWidget(mainWindow);
@@ -94,45 +92,93 @@ void mainWindow_destroy(MainWindow *mainWindow) {
 }
 
 static void setupTabWidget(MainWindow *mainWindow) {
+    // Create tab widget
     mainWindow->tabWidget = new QTabWidget();
+    mainWindow->window->setCentralWidget(mainWindow->tabWidget);
     
-    // Disks tab
+    // Create tabs for different views
     QWidget *disksTab = new QWidget();
-    QVBoxLayout *disksLayout = new QVBoxLayout(disksTab);
+    QWidget *pvTab = new QWidget();
+    QWidget *vgTab = new QWidget();
+    QWidget *lvTab = new QWidget();
+    QWidget *fsTab = new QWidget();  // New filesystem tab
+    
+    // Create table widgets for each tab
     mainWindow->disksTable = new QTableWidget();
     mainWindow->disksTable->setColumnCount(4);
-    mainWindow->disksTable->setHorizontalHeaderLabels({"Device", "Size", "Used", "Status"});
-    disksLayout->addWidget(mainWindow->disksTable);
-    mainWindow->tabWidget->addTab(disksTab, "Physical Disks");
+    mainWindow->disksTable->setHorizontalHeaderLabels({"Device", "Size", "Status", "Info"});
     
-    // PV tab
-    QWidget *pvTab = new QWidget();
-    QVBoxLayout *pvLayout = new QVBoxLayout(pvTab);
     mainWindow->pvTable = new QTableWidget();
     mainWindow->pvTable->setColumnCount(4);
     mainWindow->pvTable->setHorizontalHeaderLabels({"PV Name", "VG Name", "Size", "Free"});
-    pvLayout->addWidget(mainWindow->pvTable);
-    mainWindow->tabWidget->addTab(pvTab, "Physical Volumes");
     
-    // VG tab
-    QWidget *vgTab = new QWidget();
-    QVBoxLayout *vgLayout = new QVBoxLayout(vgTab);
     mainWindow->vgTable = new QTableWidget();
     mainWindow->vgTable->setColumnCount(4);
     mainWindow->vgTable->setHorizontalHeaderLabels({"VG Name", "Size", "Free", "PV Count"});
-    vgLayout->addWidget(mainWindow->vgTable);
-    mainWindow->tabWidget->addTab(vgTab, "Volume Groups");
     
-    // LV tab
-    QWidget *lvTab = new QWidget();
-    QVBoxLayout *lvLayout = new QVBoxLayout(lvTab);
     mainWindow->lvTable = new QTableWidget();
     mainWindow->lvTable->setColumnCount(4);
     mainWindow->lvTable->setHorizontalHeaderLabels({"LV Name", "VG Name", "Size", "Type"});
-    lvLayout->addWidget(mainWindow->lvTable);
-    mainWindow->tabWidget->addTab(lvTab, "Logical Volumes");
+
+    // Create filesystem formatting table and layout
+    mainWindow->fsTable = new QTableWidget();
+    mainWindow->fsTable->setColumnCount(4);
+    mainWindow->fsTable->setHorizontalHeaderLabels({"LV Path", "Size", "Current FS", "Status"});
+    mainWindow->fsTable->setSelectionBehavior(QAbstractItemView::SelectRows);
+    mainWindow->fsTable->setSelectionMode(QAbstractItemView::SingleSelection);
     
-    mainWindow->window->setCentralWidget(mainWindow->tabWidget);
+    // Create filesystem formatting controls
+    QVBoxLayout *fsLayout = new QVBoxLayout(fsTab);
+    QHBoxLayout *fsControlsLayout = new QHBoxLayout();
+    
+    // Dropdown for selecting filesystem type
+    QLabel *fsTypeLabel = new QLabel("Filesystem Type:");
+    mainWindow->fsTypeCombo = new QComboBox();
+    mainWindow->fsTypeCombo->addItem("ext3");
+    mainWindow->fsTypeCombo->addItem("ext4");
+    mainWindow->fsTypeCombo->addItem("btrfs");
+    
+    // Format button
+    QPushButton *formatButton = new QPushButton("Format Selected Volume");
+    QObject::connect(formatButton, &QPushButton::clicked, mainWindow->window, [mainWindow]() {
+        formatSelectedVolume(mainWindow);
+    });
+    
+    // Add widgets to layout
+    fsControlsLayout->addWidget(fsTypeLabel);
+    fsControlsLayout->addWidget(mainWindow->fsTypeCombo);
+    fsControlsLayout->addWidget(formatButton);
+    fsControlsLayout->addStretch(1);
+    
+    fsLayout->addWidget(mainWindow->fsTable);
+    fsLayout->addLayout(fsControlsLayout);
+    
+    // Set layouts for other tabs
+    QVBoxLayout *disksLayout = new QVBoxLayout(disksTab);
+    disksLayout->addWidget(mainWindow->disksTable);
+    
+    QVBoxLayout *pvLayout = new QVBoxLayout(pvTab);
+    pvLayout->addWidget(mainWindow->pvTable);
+    
+    QVBoxLayout *vgLayout = new QVBoxLayout(vgTab);
+    vgLayout->addWidget(mainWindow->vgTable);
+    
+    QVBoxLayout *lvLayout = new QVBoxLayout(lvTab);
+    lvLayout->addWidget(mainWindow->lvTable);
+    
+    // Add tabs to the tab widget
+    mainWindow->tabWidget->addTab(disksTab, "Physical Disks");
+    mainWindow->tabWidget->addTab(pvTab, "Physical Volumes");
+    mainWindow->tabWidget->addTab(vgTab, "Volume Groups");
+    mainWindow->tabWidget->addTab(lvTab, "Logical Volumes");
+    mainWindow->tabWidget->addTab(fsTab, "Format Filesystem"); // Add the new tab
+    
+    // Make tables fill their tabs
+    mainWindow->disksTable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    mainWindow->pvTable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    mainWindow->vgTable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    mainWindow->lvTable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+    mainWindow->fsTable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
 }
 
 static void setupMenuBar(MainWindow *mainWindow) {
@@ -211,14 +257,16 @@ static void refreshTables(MainWindow *mainWindow) {
     mainWindow->pvTable->setRowCount(0);
     mainWindow->vgTable->setRowCount(0);
     mainWindow->lvTable->setRowCount(0);
+    mainWindow->fsTable->setRowCount(0);  // Add this line
     
-    // Explicitly refresh each table
+    // Refresh each table
     disk_utils_refresh_devices(mainWindow->disksTable);
     pv_manager_refresh_list(mainWindow->pvTable);
     vg_manager_refresh_list(mainWindow->vgTable);
     lv_manager_refresh_list(mainWindow->lvTable);
+    fs_utils_refresh_table(mainWindow->fsTable);  // Add this line
     
-    mainWindow->window->statusBar()->showMessage("Datos actualizados", 2000);
+    mainWindow->window->statusBar()->showMessage("Data updated", 2000);
 }
 
 void mainWindow_refresh(MainWindow* mainWindow) {
@@ -425,4 +473,88 @@ static void setupContextMenus(MainWindow *mainWindow) {
             }
         }
     );
+}
+
+// Add this function
+
+static void formatSelectedVolume(MainWindow *mainWindow) {
+    if (!mainWindow || !mainWindow->fsTable) {
+        LOG_ERROR("Invalid main window structure", false);
+        return;
+    }
+    
+    // Check if a row is selected
+    QTableWidget *table = mainWindow->fsTable;
+    QList<QTableWidgetItem*> selectedItems = table->selectedItems();
+    
+    if (selectedItems.isEmpty()) {
+        QMessageBox::warning(mainWindow->window, "No Selection", 
+            "Please select a logical volume to format");
+        return;
+    }
+    
+    // Get the selected row (using the first selected item's row)
+    int row = selectedItems.first()->row();
+    
+    // Get volume path from the first column of the selected row
+    QTableWidgetItem *pathItem = table->item(row, 0);
+    if (!pathItem) {
+        QMessageBox::warning(mainWindow->window, "Selection Error", 
+            "Could not get volume path from selection");
+        return;
+    }
+    
+    QString lvPath = pathItem->text();
+    
+    // Check if the volume is mounted
+    QTableWidgetItem *statusItem = table->item(row, 3);
+    if (statusItem && statusItem->text() == "Mounted") {
+        QMessageBox::warning(mainWindow->window, "Volume Mounted", 
+            "The selected volume is currently mounted. Please unmount it first.");
+        return;
+    }
+    
+    // Get selected filesystem type
+    FilesystemType fsType;
+    QString fsName;
+    
+    switch (mainWindow->fsTypeCombo->currentIndex()) {
+        case 0: 
+            fsType = FS_TYPE_EXT3; 
+            fsName = "ext3";
+            break;
+        case 1: 
+            fsType = FS_TYPE_EXT4; 
+            fsName = "ext4";
+            break;
+        case 2: 
+            fsType = FS_TYPE_BTRFS; 
+            fsName = "btrfs";
+            break;
+        default: 
+            fsType = FS_TYPE_EXT4; 
+            fsName = "ext4";
+            break;
+    }
+    
+    // Confirm formatting
+    int confirm = QMessageBox::warning(
+        mainWindow->window,
+        "Format Confirmation",
+        QString("Are you sure you want to format %1 with %2?\n\nALL DATA ON THIS VOLUME WILL BE LOST!").arg(lvPath).arg(fsName),
+        QMessageBox::Yes | QMessageBox::No
+    );
+    
+    if (confirm != QMessageBox::Yes) {
+        LOG_INFO("Format operation cancelled by user");
+        return;
+    }
+    
+    LOG_INFO(QString("Formatting %1 with %2").arg(lvPath).arg(fsName));
+    
+    // Format the volume
+    if (fs_utils_format_volume(lvPath.toStdString().c_str(), fsType) == 0) {
+        // Refresh the filesystem table
+        fs_utils_refresh_table(mainWindow->fsTable);
+    }
 }

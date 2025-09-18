@@ -10,6 +10,7 @@ lvm-manager: \
   CMakeFiles/lvm-manager.dir/src/lvm/vg_manager.cpp.o \
   CMakeFiles/lvm-manager.dir/src/lvm/lv_manager.cpp.o \
   CMakeFiles/lvm-manager.dir/src/utils/disk_utils.cpp.o \
+  CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o \
   CMakeFiles/lvm-manager.dir/lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp.o \
   /usr/lib/x86_64-linux-gnu/libQt5Widgets.so.5.15.15 \
   /usr/lib/x86_64-linux-gnu/libQt5Gui.so.5.15.15 \
@@ -89,6 +90,8 @@ CMakeFiles/lvm-manager.dir/src/lvm/vg_manager.cpp.o:
 CMakeFiles/lvm-manager.dir/src/lvm/lv_manager.cpp.o:
 
 CMakeFiles/lvm-manager.dir/src/utils/disk_utils.cpp.o:
+
+CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o:
 
 CMakeFiles/lvm-manager.dir/lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp.o:
 

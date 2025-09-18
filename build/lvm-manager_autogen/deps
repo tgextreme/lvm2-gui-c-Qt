@@ -17,6 +17,8 @@ lvm-manager_autogen/timestamp: \
 	/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/mainwindow.h \
 	/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/disk_utils.cpp \
 	/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/disk_utils.h \
+	/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/fs_utils.cpp \
+	/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/fs_utils.h \
 	/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/log_utils.h \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt5/Qt5Config.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt5/Qt5ConfigVersion.cmake \

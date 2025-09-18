@@ -21,6 +21,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/lvm-manager.dir/src/mainwindow.cpp.o.d"
   "CMakeFiles/lvm-manager.dir/src/utils/disk_utils.cpp.o"
   "CMakeFiles/lvm-manager.dir/src/utils/disk_utils.cpp.o.d"
+  "CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o"
+  "CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o.d"
   "lvm-manager"
   "lvm-manager.pdb"
   "lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp"

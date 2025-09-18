@@ -202,10 +202,24 @@ CMakeFiles/lvm-manager.dir/src/utils/disk_utils.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/lvm-manager.dir/src/utils/disk_utils.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/disk_utils.cpp -o CMakeFiles/lvm-manager.dir/src/utils/disk_utils.cpp.s
 
+CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o: CMakeFiles/lvm-manager.dir/flags.make
+CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o: /home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/fs_utils.cpp
+CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o: CMakeFiles/lvm-manager.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o -MF CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o.d -o CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o -c /home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/fs_utils.cpp
+
+CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/fs_utils.cpp > CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.i
+
+CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/usuario/Documentos/QtLVM-VIEW/lvm-manager/src/utils/fs_utils.cpp -o CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.s
+
 CMakeFiles/lvm-manager.dir/lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp.o: CMakeFiles/lvm-manager.dir/flags.make
 CMakeFiles/lvm-manager.dir/lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp.o: lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp
 CMakeFiles/lvm-manager.dir/lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp.o: CMakeFiles/lvm-manager.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/lvm-manager.dir/lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/lvm-manager.dir/lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/lvm-manager.dir/lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp.o -MF CMakeFiles/lvm-manager.dir/lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp.o.d -o CMakeFiles/lvm-manager.dir/lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp.o -c /home/usuario/Documentos/QtLVM-VIEW/lvm-manager/build/lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp
 
 CMakeFiles/lvm-manager.dir/lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp.i: cmake_force
@@ -226,6 +240,7 @@ lvm__manager_OBJECTS = \
 "CMakeFiles/lvm-manager.dir/src/lvm/vg_manager.cpp.o" \
 "CMakeFiles/lvm-manager.dir/src/lvm/lv_manager.cpp.o" \
 "CMakeFiles/lvm-manager.dir/src/utils/disk_utils.cpp.o" \
+"CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o" \
 "CMakeFiles/lvm-manager.dir/lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp.o"
 
 # External object files for target lvm-manager
@@ -239,6 +254,7 @@ lvm-manager: CMakeFiles/lvm-manager.dir/src/lvm/pv_manager.cpp.o
 lvm-manager: CMakeFiles/lvm-manager.dir/src/lvm/vg_manager.cpp.o
 lvm-manager: CMakeFiles/lvm-manager.dir/src/lvm/lv_manager.cpp.o
 lvm-manager: CMakeFiles/lvm-manager.dir/src/utils/disk_utils.cpp.o
+lvm-manager: CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o
 lvm-manager: CMakeFiles/lvm-manager.dir/lvm-manager_autogen/3YJK5W5UP7/qrc_resources.cpp.o
 lvm-manager: CMakeFiles/lvm-manager.dir/build.make
 lvm-manager: CMakeFiles/lvm-manager.dir/compiler_depend.ts
@@ -246,7 +262,7 @@ lvm-manager: /usr/lib/x86_64-linux-gnu/libQt5Widgets.so.5.15.15
 lvm-manager: /usr/lib/x86_64-linux-gnu/libQt5Gui.so.5.15.15
 lvm-manager: /usr/lib/x86_64-linux-gnu/libQt5Core.so.5.15.15
 lvm-manager: CMakeFiles/lvm-manager.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Linking CXX executable lvm-manager"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX executable lvm-manager"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/lvm-manager.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

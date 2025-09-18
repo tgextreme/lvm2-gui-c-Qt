@@ -416,6 +416,30 @@ src/utils/disk_utils.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/lvm-manager.dir/build.make CMakeFiles/lvm-manager.dir/src/utils/disk_utils.cpp.s
 .PHONY : src/utils/disk_utils.cpp.s
 
+src/utils/fs_utils.o: src/utils/fs_utils.cpp.o
+.PHONY : src/utils/fs_utils.o
+
+# target to build an object file
+src/utils/fs_utils.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/lvm-manager.dir/build.make CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.o
+.PHONY : src/utils/fs_utils.cpp.o
+
+src/utils/fs_utils.i: src/utils/fs_utils.cpp.i
+.PHONY : src/utils/fs_utils.i
+
+# target to preprocess a source file
+src/utils/fs_utils.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/lvm-manager.dir/build.make CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.i
+.PHONY : src/utils/fs_utils.cpp.i
+
+src/utils/fs_utils.s: src/utils/fs_utils.cpp.s
+.PHONY : src/utils/fs_utils.s
+
+# target to generate assembly for a file
+src/utils/fs_utils.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/lvm-manager.dir/build.make CMakeFiles/lvm-manager.dir/src/utils/fs_utils.cpp.s
+.PHONY : src/utils/fs_utils.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -458,6 +482,9 @@ help:
 	@echo "... src/utils/disk_utils.o"
 	@echo "... src/utils/disk_utils.i"
 	@echo "... src/utils/disk_utils.s"
+	@echo "... src/utils/fs_utils.o"
+	@echo "... src/utils/fs_utils.i"
+	@echo "... src/utils/fs_utils.s"
 .PHONY : help
 
 

@@ -4,7 +4,8 @@
 #include <string.h>
 #include <QTableWidgetItem>
 #include <QProcess>
-#include <QMessageBox>
+#include <QMessageBox>  // Add this for QMessageBox
+#include <exception>
 #include "../utils/log_utils.h"
 
 // Utility function to run system commands and capture output
