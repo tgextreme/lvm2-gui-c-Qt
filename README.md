@@ -57,3 +57,4 @@ Software created by Tomás González Domínguez.
 
 - Icons and images used in the application are sourced from licensed repositories, including Pixabay.# lvm2-gui-c-Qt
 # lvm2-gui-c-Qt
+# lvm2-gui-c-Qt
