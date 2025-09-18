@@ -1,0 +1,10 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/icons">
+        <file>icons/app_icon.svg</file>
+        <file>icons/disk.svg</file>
+        <file>icons/pv.svg</file>
+        <file>icons/vg.svg</file>
+        <file>icons/lv.svg</file>
+    </qresource>
+</RCC>

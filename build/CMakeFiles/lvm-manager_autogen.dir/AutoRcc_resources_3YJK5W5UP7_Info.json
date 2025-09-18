@@ -1,0 +1,29 @@
+{
+	"BUILD_DIR" : "/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/build/lvm-manager_autogen",
+	"CMAKE_BINARY_DIR" : "/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/build",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/build",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/usuario/Documentos/QtLVM-VIEW/lvm-manager",
+	"CMAKE_SOURCE_DIR" : "/home/usuario/Documentos/QtLVM-VIEW/lvm-manager",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "Unix Makefiles",
+	"INCLUDE_DIR" : "/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/build/lvm-manager_autogen/include",
+	"INPUTS" : 
+	[
+		"/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/resources/icons/disk.svg",
+		"/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/resources/icons/vg.svg",
+		"/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/resources/icons/pv.svg",
+		"/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/resources/icons/lv.svg",
+		"/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/resources/icons/app_icon.svg"
+	],
+	"LOCK_FILE" : "/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/build/CMakeFiles/lvm-manager_autogen.dir/AutoRcc_resources_3YJK5W5UP7_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "-name", "resources" ],
+	"OUTPUT_CHECKSUM" : "3YJK5W5UP7",
+	"OUTPUT_NAME" : "qrc_resources.cpp",
+	"RCC_EXECUTABLE" : "/usr/lib/qt5/bin/rcc",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/build/CMakeFiles/lvm-manager_autogen.dir/AutoRcc_resources_3YJK5W5UP7_Used.txt",
+	"SOURCE" : "/home/usuario/Documentos/QtLVM-VIEW/lvm-manager/resources/resources.qrc",
+	"USE_BETTER_GRAPH" : false,
+	"VERBOSITY" : 0
+}

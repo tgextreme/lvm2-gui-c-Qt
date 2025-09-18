@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>100</x>
+    <y>100</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>LVM Manager</string>
+  </property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <widget class="QListView" name="deviceListView">
+     <property name="selectionMode">
+      <enum>QAbstractItemView::SingleSelection</enum>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="manageButton">
+     <property name="text">
+      <string>Manage Volume</string>
+     </property>
+    </widget>
+   </layout>
+  </widget>
+  <menuBar name="menuBar">
+   <menu name="fileMenu">
+    <action name="aboutAction">
+     <property name="text">
+      <string>About</string>
+     </property>
+    </action>
+   </menu>
+  </menuBar>
+ </widget>
+ <resources>
+  <include location="../resources/resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

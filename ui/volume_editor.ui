@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>VolumeEditor</class>
+ <widget class="QDialog" name="VolumeEditor">
+  <property name="windowTitle">
+   <string>Volume Editor</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QLabel" name="label">
+     <property name="text">
+      <string>Edit Volume Properties</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QComboBox" name="volumeTypeComboBox">
+     <item>
+      <property name="text">
+       <string>Physical Volume</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Volume Group</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Logical Volume</string>
+      </property>
+     </item>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLineEdit" name="volumeNameLineEdit">
+     <property name="placeholderText">
+      <string>Volume Name</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QSpinBox" name="sizeSpinBox">
+     <property name="prefix">
+      <string>Size (MB): </string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="saveButton">
+     <property name="text">
+      <string>Save</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="cancelButton">
+     <property name="text">
+      <string>Cancel</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
